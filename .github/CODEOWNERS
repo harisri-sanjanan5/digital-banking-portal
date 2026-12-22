@@ -1,0 +1,11 @@
+# Every change needs a human code owner's approval. Agents can open PRs; they cannot approve them.
+*                                   @harisri-sanjanan5
+
+# Money handling and payment flow: extra care.
+/src/lib/money.ts                   @harisri-sanjanan5
+/src/lib/validation.ts              @harisri-sanjanan5
+/src/pages/NewPaymentPage.tsx       @harisri-sanjanan5
+/nginx.conf                         @harisri-sanjanan5
+
+/.github/                           @harisri-sanjanan5
+/AGENTS.md                          @harisri-sanjanan5
