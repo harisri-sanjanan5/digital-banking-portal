@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Lint, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run coverage
+      - run: npm run build
+
+      - name: Upload coverage
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: coverage/
+          retention-days: 14
+
+  container:
+    name: Container image
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build image
+        run: docker build -t digital-banking-portal:${{ github.sha }} .
+      - name: Smoke test
+        run: |
+          docker run -d --name portal -p 8080:8080 digital-banking-portal:${{ github.sha }}
+          for i in $(seq 1 20); do curl -sf localhost:8080/ >/dev/null && break; sleep 1; done
+          curl -sf localhost:8080/accounts/4001002001 | grep -q 'id="root"'
+          curl -sI localhost:8080/ | grep -qi 'content-security-policy'
