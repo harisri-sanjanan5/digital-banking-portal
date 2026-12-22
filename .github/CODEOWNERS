@@ -6,6 +6,7 @@
 /src/lib/validation.ts              @harisri-sanjanan5
 /src/pages/NewPaymentPage.tsx       @harisri-sanjanan5
 /nginx.conf                         @harisri-sanjanan5
+/security-headers.conf              @harisri-sanjanan5
 
 /.github/                           @harisri-sanjanan5
 /AGENTS.md                          @harisri-sanjanan5

@@ -14,7 +14,7 @@ must always equal what is sent.
 
 - Merge, approve or dismiss reviews; push to `main`; force-push.
 - Do arithmetic on money with JavaScript numbers. Use `toCents` / `sumAmounts` in `src/lib/money.ts`.
-- Weaken `nginx.conf` security headers or the Content Security Policy.
+- Weaken `security-headers.conf` or the Content Security Policy, or add a location in `nginx.conf` without including it.
 - Store tokens, account numbers or payment details in `localStorage` or `sessionStorage`.
 - Add analytics, tracking or third-party scripts.
 - Modify `.github/workflows`, `CODEOWNERS` or this file unless the issue explicitly asks for it.
